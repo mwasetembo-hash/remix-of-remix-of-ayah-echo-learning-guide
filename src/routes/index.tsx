@@ -3,6 +3,10 @@ import { QuranExperience } from "@/components/QuranExperience";
 
 export const Route = createFileRoute("/")({
   ssr: false,
+  validateSearch: (search: Record<string, unknown>): { surah?: number } => {
+    const number = Number(search["surah"]);
+    return Number.isInteger(number) && number >= 1 && number <= 114 ? { surah: number } : {};
+  },
   head: () => ({
     meta: [
       { title: "The Holy Quran — Arabic, English & AI Study" },
@@ -19,5 +23,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: QuranExperience,
+  component: QuranReader,
 });
+
+function QuranReader() {
+  const { surah } = Route.useSearch();
+  return <QuranExperience key={surah ?? 1} initialSurah={surah ?? 1} />;
+}

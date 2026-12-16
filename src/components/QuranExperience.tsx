@@ -25,9 +25,10 @@ import { useReadingProgress } from "@/lib/use-reading-progress";
 import { useVerseRecitation } from "@/lib/recitation";
 import { verseKey } from "@/lib/reading-progress";
 import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
 
-export function QuranExperience() {
-  const [selectedNumber, setSelectedNumber] = useState(1);
+export function QuranExperience({ initialSurah = 1 }: { initialSurah?: number }) {
+  const [selectedNumber, setSelectedNumber] = useState(initialSurah);
   const [surah, setSurah] = useState<Surah | null>(null);
   const [selectedVerseNumber, setSelectedVerseNumber] = useState(1);
   const [verseQuery, setVerseQuery] = useState("");
@@ -64,7 +65,7 @@ export function QuranExperience() {
     setVisibleCount(18);
   }, [selectedNumber, verseQuery]);
 
-  const selectedIndex = quranIndex.find((item) => item.number === selectedNumber) ?? quranIndex[0]!;
+  const selectedIndex = quranIndex.find((item) => item.number === selectedNumber);
   const selectedVerse = surah?.verses.find((verse) => verse.number === selectedVerseNumber) ?? surah?.verses[0];
   const filteredVerses = useMemo(() => {
     if (!surah) return [];
@@ -145,8 +146,8 @@ export function QuranExperience() {
             <QuranScene selectedSurah={selectedNumber} onSelectSurah={selectSurah} />
             <div className="scene-selection">
               <span>Now exploring</span>
-              <strong>{selectedIndex.name}</strong>
-              <small>{selectedIndex.meaning} · {selectedIndex.verseCount} verses</small>
+              <strong>{selectedIndex?.name}</strong>
+              <small>{selectedIndex?.meaning} · {selectedIndex?.verseCount} verses</small>
             </div>
           </div>
         </div>
@@ -156,6 +157,7 @@ export function QuranExperience() {
       </section>
 
       <nav className="reading-shortcuts" aria-label="Reading shortcuts">
+        <Button asChild variant="ghost"><Link to="/surahs"><BookOpen size={17} />Surahs</Link></Button>
         <Button asChild variant="ghost"><a href="#reader"><BookOpen size={17} />Read</a></Button>
         <Button asChild variant="ghost"><a href="#music"><Headphones size={17} />Listen</a></Button>
         <Button asChild variant="ghost"><a href="#support"><Heart size={17} />Support</a></Button>

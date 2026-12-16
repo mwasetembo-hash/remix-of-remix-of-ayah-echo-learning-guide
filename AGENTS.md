@@ -39,3 +39,4 @@ use the editor.
 - Use visible official YouTube embeds for music, loaded only after a user click; never extract YouTube audio or claim a verified complete catalogue.
 - Keep donation recipient details in SupportApp and show transfers as unverified; external payment pages and manual wallet instructions are not payment confirmation.
 - Keep reader shortcuts visible on mobile and separate child/adult explanation answers by audience, so learners can navigate and compare without losing generated answers.
+- Keep the complete searchable surah directory at /surahs and use a validated reader search parameter for selection, so shared surah links open the intended text after refresh.

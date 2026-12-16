@@ -1,5 +1,7 @@
 # Quran learning experience
 
+- [ ] Add and verify a searchable 114-surah library with direct reader links.
+
 - [x] Apply screenshot-inspired Read/Listen/Support/Progress shortcuts and child/adult explanation choices, without changing payment rules.
 
 - [x] Fix all build errors so publishing is unblocked.
