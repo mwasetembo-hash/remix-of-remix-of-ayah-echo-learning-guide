@@ -38,3 +38,4 @@ use the editor.
 - Keep a single verse-recitation Audio controller in the reader; individual verse cards receive its state so simultaneous verse playback cannot overlap.
 - Use visible official YouTube embeds for music, loaded only after a user click; never extract YouTube audio or claim a verified complete catalogue.
 - Keep donation recipient details in SupportApp and show transfers as unverified; external payment pages and manual wallet instructions are not payment confirmation.
+- Keep reader shortcuts visible on mobile and separate child/adult explanation answers by audience, so learners can navigate and compare without losing generated answers.

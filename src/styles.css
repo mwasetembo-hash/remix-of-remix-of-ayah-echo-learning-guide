@@ -403,6 +403,11 @@
 }
 
 /* Reading journey and listening */
+.reading-shortcuts { position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; gap: 18px; background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 16px; }
+.reading-shortcuts a { color: var(--primary); min-height: 44px; font-size: 13px; gap: 8px; }
+#reader, #music, #support, #progress { scroll-margin-top: 82px; }
+.explanation-audience { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.explanation-audience button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
 .progress-dashboard, .progress-account, .recitation-credit, .progress-error { max-width: 1310px; margin: 0 auto 18px; }
 .progress-dashboard { border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 24px; background: var(--card); box-shadow: var(--shadow-paper); }
 .progress-summary { display: grid; grid-template-columns: 88px minmax(180px, 1fr) auto auto; gap: 24px; align-items: center; }
@@ -485,6 +490,8 @@
   .surah-progress-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
+  .reading-shortcuts { gap: 0; padding: 6px; justify-content: space-around; }
+  .reading-shortcuts a { padding: 8px 10px; font-size: 11px; gap: 5px; }
   .progress-dashboard { padding: 18px; }
   .progress-summary { grid-template-columns: 70px minmax(0, 1fr); gap: 14px; }
   .daily-goal-ring { width: 70px; height: 70px; }
@@ -503,4 +510,9 @@
   .wallet-field input { font-size: 11px; }
   .music-cover { gap: 10px; }
   .music-cover h3 { font-size: 22px; }
+}
+.music-player { width: 100%; min-width: 0; }
+@media (max-width: 600px) {
+  .music-player { aspect-ratio: auto; }
+  .music-cover { min-height: 220px; }
 }

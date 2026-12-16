@@ -2,6 +2,9 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Headphones,
+  Heart,
+  Target,
   ChevronDown,
   LoaderCircle,
   Search,
@@ -21,6 +24,7 @@ import { MusicLibrary } from "./MusicLibrary";
 import { useReadingProgress } from "@/lib/use-reading-progress";
 import { useVerseRecitation } from "@/lib/recitation";
 import { verseKey } from "@/lib/reading-progress";
+import { Button } from "@/components/ui/button";
 
 export function QuranExperience() {
   const [selectedNumber, setSelectedNumber] = useState(1);
@@ -151,6 +155,12 @@ export function QuranExperience() {
         </button>
       </section>
 
+      <nav className="reading-shortcuts" aria-label="Reading shortcuts">
+        <Button asChild variant="ghost"><a href="#reader"><BookOpen size={17} />Read</a></Button>
+        <Button asChild variant="ghost"><a href="#music"><Headphones size={17} />Listen</a></Button>
+        <Button asChild variant="ghost"><a href="#support"><Heart size={17} />Support</a></Button>
+        <Button asChild variant="ghost"><a href="#progress"><Target size={17} />Progress</a></Button>
+      </nav>
       <section className="reader-section" id="reader" aria-labelledby="reader-title">
         <div className="reader-intro">
           <div>

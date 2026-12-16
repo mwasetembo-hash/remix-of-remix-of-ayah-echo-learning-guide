@@ -1,5 +1,7 @@
 # Quran learning experience
 
+- [x] Apply screenshot-inspired Read/Listen/Support/Progress shortcuts and child/adult explanation choices, without changing payment rules.
+
 - [x] Fix all build errors so publishing is unblocked.
 - [x] Inspect the uploaded source and establish verified bilingual study content.
 - [x] Build the responsive Arabic–English reader and learning interactions.
@@ -13,3 +15,4 @@
 - [ ] Add USDT TRC20 and PayPal donation instructions from the supplied details.
 - [ ] Add official Maher Zain YouTube listening; separate audio awaits licensed files.
 - [ ] Check the app on phone-sized screens and request public publication.
+- [x] Review the supplied Ayah Echo surah-directory link for setup ideas.
