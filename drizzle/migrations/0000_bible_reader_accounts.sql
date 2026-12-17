@@ -1,0 +1,10 @@
+CREATE TABLE public.bible_annotations (user_id uuid NOT NULL, reference text NOT NULL, bookmarked boolean NOT NULL DEFAULT false, highlight text NOT NULL DEFAULT '', note text NOT NULL DEFAULT '', PRIMARY KEY(user_id,reference));
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.bible_annotations TO authenticated;
+GRANT ALL ON public.bible_annotations TO service_role;
+ALTER TABLE public.bible_annotations ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Readers own annotations" ON public.bible_annotations FOR ALL TO authenticated USING ((select auth.uid())=user_id) WITH CHECK ((select auth.uid())=user_id);
+CREATE TABLE public.profiles (id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE, display_name text NOT NULL DEFAULT '', preferences jsonb NOT NULL DEFAULT '{}'::jsonb);
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.profiles TO authenticated;
+GRANT ALL ON public.profiles TO service_role;
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Readers own profile" ON public.profiles FOR ALL TO authenticated USING ((select auth.uid())=id) WITH CHECK ((select auth.uid())=id);

@@ -14,6 +14,50 @@ export type Database = {
   }
   public: {
     Tables: {
+      bible_annotations: {
+        Row: {
+          bookmarked: boolean
+          highlight: string
+          note: string
+          reference: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          bookmarked?: boolean
+          highlight?: string
+          note?: string
+          reference: string
+          user_id: string
+        }
+        Update: {
+          bookmarked?: boolean
+          highlight?: string
+          note?: string
+          reference?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          display_name: string
+          id: string
+          preferences: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          display_name?: string
+          id: string
+          preferences?: NonNullable<Json>
+        }
+        Update: {
+          display_name?: string
+          id?: string
+          preferences?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       reading_goals: {
         Row: {
           daily_goal: number

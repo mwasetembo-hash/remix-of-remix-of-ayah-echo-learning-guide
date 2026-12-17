@@ -1,0 +1,14 @@
+{
+  "WEB": {
+    "books": 66,
+    "chapters": 1189,
+    "verses": 31103,
+    "sha256": "3a7d2fedc34523f972e93ff83510058fee1e3e53ba32be6e0cfe34b0a50fa985"
+  },
+  "ASV": {
+    "books": 66,
+    "chapters": 1189,
+    "verses": 31102,
+    "sha256": "dc177d4e239dd87f27b150784cfd04f92258d816ee871020707d216196b8b18c"
+  }
+}
